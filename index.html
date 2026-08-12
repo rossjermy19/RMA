@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RosCal — Returns & Inbound Console</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="rc-header">
+        <div class="rc-brand">
+            <div class="rc-logo" aria-hidden="true">
+                <span class="rc-logo-arrow"></span>
+                <span class="rc-logo-box"></span>
+            </div>
+            <div>
+                <h1 class="rc-title">Returns &amp; Inbound Console</h1>
+                <p class="rc-sub">All clients &middot; live Helm data</p>
+            </div>
+        </div>
+        <div class="rc-updated" id="rc-updated"></div>
+    </header>
+
+    <div class="rc-note" id="rc-note">
+        <strong>Prototype.</strong> Running on your live Helm order/parcel feed as a stand-in. Once the
+        RMA / inbound endpoint is wired, the same view filters to booked returns and inbound parcels only.
+    </div>
+
+    <section class="rc-kpis" id="rc-kpis" hidden>
+        <div class="rc-kpi"><div class="rc-kpi-val" id="k-total">—</div><div class="rc-kpi-lab">Parcels in view</div></div>
+        <div class="rc-kpi"><div class="rc-kpi-val" id="k-clients">—</div><div class="rc-kpi-lab">Clients</div></div>
+        <div class="rc-kpi rc-kpi--amber"><div class="rc-kpi-val" id="k-transit">—</div><div class="rc-kpi-lab">Inbound / in&nbsp;transit</div></div>
+        <div class="rc-kpi rc-kpi--green"><div class="rc-kpi-val" id="k-done">—</div><div class="rc-kpi-lab">Delivered / to&nbsp;stock</div></div>
+        <div class="rc-kpi rc-kpi--red"><div class="rc-kpi-val" id="k-exc">—</div><div class="rc-kpi-lab">Exceptions</div></div>
+    </section>
+
+    <section class="rc-filters" id="rc-filters" hidden>
+        <label class="rc-field">
+            <span>Client</span>
+            <select id="f-client"><option value="">All clients</option></select>
+        </label>
+        <label class="rc-field">
+            <span>Tracking event</span>
+            <select id="f-status"><option value="">All events</option></select>
+        </label>
+        <label class="rc-field">
+            <span>Booked from</span>
+            <input type="date" id="f-from">
+        </label>
+        <label class="rc-field">
+            <span>Booked to</span>
+            <input type="date" id="f-to">
+        </label>
+        <label class="rc-field rc-field--grow">
+            <span>Search</span>
+            <input type="search" id="f-search" placeholder="Order ref, tracking no., courier…">
+        </label>
+        <button type="button" id="f-reset" class="rc-btn rc-btn--ghost">Reset</button>
+    </section>
+
+    <main>
+        <div id="rc-status" class="rc-statusmsg" role="status">Loading live data…</div>
+
+        <div class="rc-tablewrap" id="rc-tablewrap" hidden>
+            <table class="rc-table">
+                <thead>
+                    <tr>
+                        <th>Booked</th>
+                        <th>Client</th>
+                        <th>Order ref</th>
+                        <th>Tracking event</th>
+                        <th>Tracking no.</th>
+                        <th>Courier</th>
+                        <th>Channel</th>
+                    </tr>
+                </thead>
+                <tbody id="rc-rows"></tbody>
+            </table>
+        </div>
+
+        <div class="rc-more" id="rc-more" hidden>
+            <button type="button" id="rc-loadmore" class="rc-btn">Load more parcels</button>
+            <span id="rc-showing" class="rc-showing"></span>
+        </div>
+
+        <details class="rc-debug" id="rc-debug" hidden>
+            <summary>Detected data fields (for wiring the real returns feed)</summary>
+            <p class="rc-debug-help">These are the exact field names returned for the first record. Tell Claude which map to
+            client, tracking event, tracking number, courier and booking date, and the mapping gets locked in.</p>
+            <pre id="rc-debug-fields"></pre>
+        </details>
+    </main>
+
+    <footer class="rc-footer">RosCal &middot; Returns middleware prototype &middot; Powered by Helm</footer>
+    <script src="app.js" defer></script>
+</body>
+</html>
